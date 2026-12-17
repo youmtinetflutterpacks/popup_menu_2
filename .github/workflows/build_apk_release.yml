@@ -8,7 +8,7 @@ on:
 
 jobs:
     build:
-        name: Build Split APKs
+        name: Build Split and Universal APKs
         runs-on: ubuntu-latest
         permissions:
             contents: write
@@ -35,8 +35,13 @@ jobs:
               working-directory: example
 
             # renameApkRelease (app/build.gradle.kts) copies these to outputs/renamed-apk/release
-            - name: Build APK
+            - name: Build split APKs
               run: flutter build apk --release --split-per-abi
+              working-directory: example
+
+            # Copy task doesn't clear the folder, so the split APKs stay next to the universal one
+            - name: Build universal APK
+              run: flutter build apk --release
               working-directory: example
 
             - name: Upload APKs as artifact
