@@ -1,6 +1,7 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -14,10 +15,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         applicationId = "com.example.popup_menu_2_example"
         minSdk = flutter.minSdkVersion
@@ -26,25 +23,35 @@ android {
         versionName = flutter.versionName
     }
 
-    applicationVariants.all {
-        val variant = this
-        val variantName = variant.name
-        
-        // Rename APK outputs
-        outputs.all {
-            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
-            val arch = output.filters.find { 
-                it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI.name 
-            }?.identifier ?: "universal"
-            val newName = "popup-menu-2-$variantName-$arch.apk"
-            output.outputFileName = newName
-        }
-    }
-
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
+    }
+}
+
+// AGP 9 dropped outputFileName, so copy APKs to popup-menu-2-<variant>-<arch>.apk after assembling.
+androidComponents {
+    onVariants { variant ->
+        val name = variant.name
+        val cap = name.replaceFirstChar { it.uppercase() }
+        val rename = tasks.register<Copy>("renameApk$cap") {
+            from(variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.APK))
+            include("*.apk")
+            into(layout.buildDirectory.dir("outputs/renamed-apk/$name"))
+            rename { file ->
+                val arch = file.removePrefix("app-").removeSuffix("-$name.apk").removeSuffix(".apk")
+                    .takeIf { it != name && it.isNotEmpty() } ?: "universal"
+                "popup-menu-2-$name-$arch.apk"
+            }
+        }
+        tasks.matching { it.name == "assemble$cap" }.configureEach { finalizedBy(rename) }
     }
 }
 

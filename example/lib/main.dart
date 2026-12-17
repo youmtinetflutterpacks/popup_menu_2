@@ -288,10 +288,10 @@ CustomPopupMenu(
             ),
           ],
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.bolt_rounded, color: Colors.white, size: 26),
+            const Icon(Icons.bolt_rounded, color: Colors.white, size: 26),
             SizedBox(width: 10),
             Text(
               'INITIALIZE',
