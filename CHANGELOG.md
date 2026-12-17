@@ -2,6 +2,15 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.1.11] - 2026-12-17
+- Updated version number to `0.1.11`.
+- Upgrade to Flutter SDK 3.50.3 and update dependencies.
+- Migrate the example Android project to Gradle 9.5.0, AGP 9.3.1 and Kotlin 2.4.20 (new AGP DSL, built-in Kotlin, `compilerOptions`).
+- Replace the removed `outputFileName` APK renaming with a copy task producing `popup-menu-2-<variant>-<arch>.apk`.
+- Fix a `const Row` compile error in the example with Flutter 3.50.
+- Bump the Flutter version used by the release workflow to 3.50.3.
+
+
 ## [0.1.7] - 2026-02-27
 - Updated version number to `0.1.7` for the next release cycle.
 - Update README: added demo links and updated the header image, and screenshots to better showcase the package features and design.
