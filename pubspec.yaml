@@ -10,7 +10,7 @@ topics:
     - bubble-menu
     - no-attention-break
 
-version: 0.1.12
+version: 0.1.13
 
 environment:
     sdk: '>=2.18.0 <4.0.0'

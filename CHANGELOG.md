@@ -2,6 +2,10 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.1.13] - 2026-12-17
+- Updated version number to `0.1.13`.
+- APK release workflow also builds and publishes the universal APK (`popup-menu-2-release-universal.apk`) alongside the split-per-ABI APKs.
+
 ## [0.1.12] - 2026-12-17
 - Updated version number to `0.1.12`.
 - APK release workflow now builds split-per-ABI APKs and publishes the renamed `popup-menu-2-release-<arch>.apk` files.
