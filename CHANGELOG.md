@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented in this file.
 
+## [0.1.12] - 2026-12-17
+- Updated version number to `0.1.12`.
+- APK release workflow now builds split-per-ABI APKs and publishes the renamed `popup-menu-2-release-<arch>.apk` files.
+- Release workflow uploads the APKs as a build artifact and only creates a GitHub release on tag pushes.
+- Bump GitHub Actions to `checkout@v4`, `setup-java@v4`, `upload-artifact@v4` and `action-gh-release@v2`.
+
 ## [0.1.11] - 2026-12-17
 - Updated version number to `0.1.11`.
 - Upgrade to Flutter SDK 3.50.3 and update dependencies.
